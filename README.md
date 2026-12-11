@@ -1,4 +1,38 @@
-# SmartHome Bridge
+# SmartHome Bridge · KNX–DALI lighting gateway
+
+**STM32F103 · FreeRTOS · Python · ESP32 · DALI**  
+[Documentación en español](#guía-técnica-en-español) · [Firmware](Software/firmware/stm32/App/) · [Bench evidence](tests/results/knx-dimming-mantenido-20261126.json) · [Original repository](https://github.com/manueloyh/Proyecto-Integrador-3)
+
+Two luminaires share a physical DALI bus. An operator can dim either light from KNX Virtual or take local control with a selector and a shared potentiometer. The panel remains usable when the host PC is disconnected.
+
+![Two-luminaire test panel with independent selectors and a shared brightness knob](informe/figuras/montaje-frente.jpg)
+
+*Laboratory panel · November 24, 2026.*
+
+## How the controller resolves competing commands
+
+The Python adapter receives KNXnet/IP traffic from KNX Virtual. An ESP32 bridges USB serial to the board’s single-wire UART. The STM32 interprets group addresses, decides which input controls each light and schedules DALI transactions. Keeping that decision on the board lets one light operate locally while the other follows remote commands.
+
+Four FreeRTOS tasks handle input sampling, KNX traffic, gateway decisions and DALI execution. The gateway task owns the logical state. The DALI executor distinguishes a requested change from a driver observation, so the firmware can report what it actually observed.
+
+| Design question | Decision and evidence |
+| --- | --- |
+| How does an operator take control? | Each selector assigns one channel to the local knob. Releasing it preserves the setpoint. [Local arbitration](docs/decisions/0005-control-local-por-seleccion.md) |
+| Why change the dimming behavior? | Finite steps were difficult to see on the bench. The KNX Virtual receiver profile starts a bounded ramp on a nonzero step and stops on release. [Dimming policy](docs/decisions/0008-dimming-mantenido-knx-virtual.md) |
+| What did the team verify? | Two LCM-40DA drivers switched and dimmed independently. The November 26 capture recorded 195 and 178 feedback frames for the two channels. These counts describe traffic. They cannot establish a one-to-one match between a command, a DALI response and a KNX update. [Validation report](informe/capitulos/09_validacion.tex) |
+
+The setup uses KNX Virtual on the input side. Physical KNX TP1 integration, full fault-recovery testing and optical characterization remain outside the demonstrated scope.
+
+## Team and contribution
+
+This portfolio copy preserves the shared project history from Universidad ORT Uruguay. The team developed the electronics, firmware, host software and test setup together. The [original commit history](https://github.com/manueloyh/Proyecto-Integrador-3/commits/main/) records authorship.
+
+**My work · Hernán Ochoteco**  
+I worked on the [Python KNX interface](https://github.com/manueloyh/Proyecto-Integrador-3/commit/1cf0825148475b18ec8857c7cf622c079fc2f2fe), [STM32 and FreeRTOS integration](https://github.com/manueloyh/Proyecto-Integrador-3/commit/ac3c4022c94c3aa16847674309deb2640ea61623) and [end-to-end KNX Virtual and DALI integration](https://github.com/manueloyh/Proyecto-Integrador-3/commit/443ef1328564646873eefcc8da4298192b0a43ba). I also contributed to the [technical report and test evidence](https://github.com/manueloyh/Proyecto-Integrador-3/commit/eb8dd3f1edb3efe34dc224defbb71fe7ea0adf2c).
+
+---
+
+## Guía técnica en español
 
 **Gateway KNX–DALI para dos luminarias con control local autónomo.**
 
@@ -7,10 +41,6 @@ Proyecto Integrador 3 · Ingeniería en Electrónica y Telecomunicaciones · Uni
 SmartHome Bridge conecta una instalación simulada en KNX Virtual con un bus DALI físico. Permite encender, apagar y regular cada luminaria desde KNX. Dos selectores y un potenciómetro permiten ajustar las luces desde el panel, incluso con la PC desconectada.
 
 **[Informe técnico](informe/README.md)** · **[Bitácora de desarrollo en PDF](output/pdf/SmartHome-Bridge-Bitacora.pdf)** · **[Puesta en marcha](docs/firmware/knx-virtual-serial.md)**
-
-![Frente del panel de demostración con dos luminarias y mandos locales](informe/figuras/montaje-frente.jpg)
-
-*Vista frontal del panel en el laboratorio, 24/11/2026.*
 
 ## Cómo funciona
 
