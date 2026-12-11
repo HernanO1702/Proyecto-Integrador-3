@@ -28,6 +28,8 @@ The setup uses KNX Virtual on the input side. Physical KNX TP1 integration, full
 This portfolio copy preserves the shared project history from Universidad ORT Uruguay. The team developed the electronics, firmware, host software and test setup together. The [original commit history](https://github.com/manueloyh/Proyecto-Integrador-3/commits/main/) records authorship.
 
 **My work · Hernán Ochoteco**  
+[RF and embedded systems portfolio](https://github.com/HernanO1702/Proyecto-3/tree/docs/engineering-portfolio/portfolio) · [LinkedIn](https://www.linkedin.com/in/hernan-ochoteco-2b78a031bz/)
+
 I worked on the [Python KNX interface](https://github.com/manueloyh/Proyecto-Integrador-3/commit/1cf0825148475b18ec8857c7cf622c079fc2f2fe), [STM32 and FreeRTOS integration](https://github.com/manueloyh/Proyecto-Integrador-3/commit/ac3c4022c94c3aa16847674309deb2640ea61623) and [end-to-end KNX Virtual and DALI integration](https://github.com/manueloyh/Proyecto-Integrador-3/commit/443ef1328564646873eefcc8da4298192b0a43ba). I also contributed to the [technical report and test evidence](https://github.com/manueloyh/Proyecto-Integrador-3/commit/eb8dd3f1edb3efe34dc224defbb71fe7ea0adf2c).
 
 ---
