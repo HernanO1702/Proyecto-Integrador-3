@@ -17,7 +17,7 @@ Our team received and demodulated commercial AM and FM broadcasts. We also estab
 
 | Team project | My contribution |
 | --- | --- |
-| [SmartHome Bridge](https://github.com/HernanO1702/Proyecto-3#readme) · KNX–DALI gateway | I worked on the STM32 and FreeRTOS firmware that coordinates local controls and KNX Virtual commands for two DALI luminaires. |
+| [SmartHome Bridge](https://github.com/HernanO1702/Proyecto-Integrador-3#readme) · KNX–DALI gateway | I worked on the STM32 and FreeRTOS firmware that coordinates local controls and KNX Virtual commands for two DALI luminaires. |
 | [Distributed data acquisition](projects/distributed-acquisition.md) · STM32 and Raspberry Pi | I developed STM32 firmware for ultrasonic measurements and integrated FreeRTOS tasks for acquisition, control and status indication. |
 | [Revolventory](projects/revolventory.md) · Electronic component dispenser | I configured ThingsBoard telemetry and dashboards to monitor component stock and reservations. |
 | [Voltoro](projects/voltoro.md) · Gesture-controlled robot | I wrote the robot-side C++ code that translates wireless commands into omnidirectional movement. |
